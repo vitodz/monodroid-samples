@@ -172,7 +172,9 @@ altitudes de 0 à 2026 m.
   mais légalement réutilisable hors ligne :
   - relief : Copernicus DEM 30 m ;
   - clutter : ESA WorldCover 10 m ;
-  - bâtiments : OpenStreetMap (ODbL, attribution obligatoire), extrait Algérie Geofabrik.
+  - bâtiments : OpenStreetMap, complété par les empreintes ouvertes Google et Microsoft,
+    via **Overture Maps** sur AWS S3 (licence ODbL, attribution obligatoire).
+    Geofabrik restait injoignable depuis la session cloud.
 - **Format :** un « tile pack » de tuiles **glTF (.glb)**, importables dans Unreal,
   avec un repère local en UTM décrit dans `georef.json`.
 
@@ -180,9 +182,18 @@ altitudes de 0 à 2026 m.
 1. `fetch_copernicus_dem.py` : relief → `Data/dem/*.bil`
 2. `fetch_worldcover.py` : clutter → `Data/clutter/*.bil`
    - table des classes : `samples/clutter/worldcover_classes.csv`
-3. `extract_osm_buildings.py` : bâtiments OSM → `Data/osm/*.geojson`
+3. `fetch_overture_buildings.py` : bâtiments → `Data/osm/*.geojson`
+   - variante : `extract_osm_buildings.py` depuis un fichier `.pbf` OSM
 4. `build_tile_pack.py` : tuiles terrain + fond de carte + boîtes grises
    → `Data/tilepack/<zone>/`
 
-Premier tile pack d'Alger : 16 tuiles de 2 km, pas de 30 m, texture de 512 px.
-Aperçu : `docs/images/alger_tilepack_terrain.jpg`.
+Premier tile pack d'Alger (8 × 8 km) :
+- 16 tuiles de 2 km, pas de 30 m, texture de 512 px ;
+- **57 223 bâtiments** en boîtes grises ;
+- environ 50 Mo, généré en 1 minute.
+
+Hauteur des bâtiments : la hauteur réelle quand elle est connue, sinon le nombre
+d'étages × 3 m + 1, sinon 9 m par défaut. Environ 5 % seulement des bâtiments
+ont une hauteur ou un nombre d'étages connu.
+
+Aperçus : `docs/images/alger_tilepack_*.jpg`.
