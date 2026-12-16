@@ -143,3 +143,46 @@ altitudes de 0 à 2026 m.
     du profil, avec un plancher de 20 m (ou la hauteur du mât si elle est plus basse).
   - **Données locales :** le dossier `Data/` reste en local et n'est jamais envoyé
     sur Git.
+
+## 8. Étape 1 : la carte dans le navigateur (décidée le 16/12/2026)
+
+**Objectif :**
+- afficher la carte comme une carte classique, avec le relief ;
+- lire sous la souris les coordonnées GPS, l'altitude et la classe de clutter ;
+- poser les sites de l'opérateur, qui seront des **assets Unreal** ;
+- afficher les bâtiments en **boîtes grises**.
+
+### Cesium : ce qui a été vérifié
+- **Cesium for Unreal ne supporte pas officiellement la cible Web de la 5.9.**
+  La demande est ouverte sur GitHub (issue #1923). Une seule expérience
+  communautaire, non officielle, l'a fait marcher en recompilant cesium-native
+  en wasm64.
+- **Les données Cesium ion** (Cesium OSM Buildings, World Terrain) sont diffusées
+  en ligne.
+  - Les **extraire pour un usage hors ligne n'est pas autorisé** avec une licence
+    standard.
+  - Il faut une licence hors ligne, ou Cesium ion Self-Hosted (sur devis).
+  - À vérifier avec la licence Cesium de l'utilisateur.
+
+### Décision
+- **Phase en ligne :** Cesium peut servir dans l'**éditeur Unreal** (PC, en ligne)
+  pour visualiser et préparer.
+- **Version hors ligne et Web :** on **reconstruit le sol et les bâtiments à partir
+  des sources libres d'origine.** C'est la même donnée que Cesium OSM Buildings,
+  mais légalement réutilisable hors ligne :
+  - relief : Copernicus DEM 30 m ;
+  - clutter : ESA WorldCover 10 m ;
+  - bâtiments : OpenStreetMap (ODbL, attribution obligatoire), extrait Algérie Geofabrik.
+- **Format :** un « tile pack » de tuiles **glTF (.glb)**, importables dans Unreal,
+  avec un repère local en UTM décrit dans `georef.json`.
+
+### Pipeline (dans `scripts/`)
+1. `fetch_copernicus_dem.py` : relief → `Data/dem/*.bil`
+2. `fetch_worldcover.py` : clutter → `Data/clutter/*.bil`
+   - table des classes : `samples/clutter/worldcover_classes.csv`
+3. `extract_osm_buildings.py` : bâtiments OSM → `Data/osm/*.geojson`
+4. `build_tile_pack.py` : tuiles terrain + fond de carte + boîtes grises
+   → `Data/tilepack/<zone>/`
+
+Premier tile pack d'Alger : 16 tuiles de 2 km, pas de 30 m, texture de 512 px.
+Aperçu : `docs/images/alger_tilepack_terrain.jpg`.
