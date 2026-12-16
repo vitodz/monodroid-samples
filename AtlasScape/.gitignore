@@ -1,0 +1,16 @@
+# Build outputs
+Core/build/
+build/
+*.obj
+*.pdb
+
+# Maps and results stay on the local disk (licensed / confidential / large)
+Data/
+dem_cache/
+
+# Unreal generated folders
+Unreal/**/Binaries/
+Unreal/**/Intermediate/
+Unreal/**/Saved/
+Unreal/**/DerivedDataCache/
+Unreal/**/.vs/

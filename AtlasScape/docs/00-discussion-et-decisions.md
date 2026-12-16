@@ -123,3 +123,23 @@ Côté PC (voir `01-installation-pc.md`) :
 Côté Claude : démarrage du moteur de calcul `Core/`, utilisable sans Unreal.
 Test de téléchargement Copernicus réussi : tuile N36 E003 (Alger),
 altitudes de 0 à 2026 m.
+
+### Réalisé le 16/12/2026
+- Moteur `Core/` en C++17 sans dépendance, 49 tests OK :
+  - UTM ;
+  - BIL/HDR ;
+  - antennes MSI ;
+  - modèles FSPL, Hata et SPM ;
+  - diffraction Deygout ;
+  - clutter ;
+  - RSRP, best server et SINR.
+- Démo Alger : 18 secteurs **fictifs** sur le relief réel (Copernicus 30 m),
+  calculés à 25 m de résolution en 8 s environ.
+  Aperçu : `docs/images/alger_demo_rsrp.png`.
+- Choix techniques :
+  - **Diffraction :** seuls les obstacles qui coupent la ligne de vue comptent.
+    Le dégagement du sol est déjà inclus dans Hata et SPM.
+  - **Hauteur effective :** l'antenne est mesurée au-dessus de la hauteur moyenne
+    du profil, avec un plancher de 20 m (ou la hauteur du mât si elle est plus basse).
+  - **Données locales :** le dossier `Data/` reste en local et n'est jamais envoyé
+    sur Git.
