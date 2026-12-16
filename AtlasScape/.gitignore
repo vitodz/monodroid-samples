@@ -14,3 +14,8 @@ Unreal/**/Intermediate/
 Unreal/**/Saved/
 Unreal/**/DerivedDataCache/
 Unreal/**/.vs/
+
+# Files written by the unit tests
+test_antenna.msi
+test_raster.*
+test_rsrp.png
