@@ -5,11 +5,14 @@ Plateforme de **planification radio en 3D** (type Atoll / Planet), basée sur
 
 - Décisions et historique : [docs/00-discussion-et-decisions.md](docs/00-discussion-et-decisions.md)
 - Préparation du PC : [docs/01-installation-pc.md](docs/01-installation-pc.md)
+- **Projet Unreal 5.9 (étape 1)** : [docs/02-unreal.md](docs/02-unreal.md)
 
 ## Contenu
 
 | Dossier | Rôle |
 |---|---|
+| `Unreal/AtlasScape/` | Projet Unreal 5.9 + plugin AtlasScape (carte, sites, caméra, HUD) avec le tile pack d'Alger |
+| `viewer/` | Visionneuse web three.js pour contrôler un tile pack sans Unreal |
 | `Core/` | Moteur de calcul radio en C++17, sans dépendance, indépendant d'Unreal |
 | `scripts/` | Préparation des données (MNT Copernicus) et aperçus 2D |
 | `samples/` | Données de démonstration (sites **fictifs** autour d'Alger) |

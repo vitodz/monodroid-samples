@@ -208,3 +208,32 @@ Aperçus : `docs/images/alger_tilepack_*.jpg`.
 - Utilisation en local : copier le tile pack dans `viewer/pack/` et `sites.csv`
   dans `viewer/`, puis lancer `python -m http.server` dans `viewer/`.
 - Une version en ligne privée a été créée sur claude.ai (« AtlasScape — Alger 3D »).
+
+## 9. Projet Unreal (17/12/2026)
+
+Unreal 5.9 est installé sur le PC. Le projet `Unreal/AtlasScape` est créé, avec le
+plugin `AtlasScape`. Guide : `docs/02-unreal.md`.
+
+**Composants du plugin :**
+- `AtlasTilePack` :
+  - lit le tile pack (`georef.json`, `.glb`, `clutter.png`, `sites.csv`) en simples
+    fichiers, ou par HTTP en secours ;
+  - construit les maillages (ProceduralMeshComponent) ;
+  - fournit les conversions GPS ↔ monde, l'altitude du sol, le clutter et le
+    lancer de rayon sur le terrain.
+- `AtlasSite` : asset « site » (pylône et une antenne par secteur, orientée selon
+  l'azimut et le tilt). On peut en faire une Blueprint enfant avec ses propres modèles.
+- `AtlasMapPawn` et `AtlasPlayerController` : caméra de type carte et sélection des sites.
+- `AtlasHUD` : affichage à l'écran (chargement, coordonnées, site sélectionné,
+  noms des sites). Il est dessiné directement, sans asset à créer.
+- `AtlasGameMode` : un niveau vide suffit ; la carte, les lumières et le ciel sont
+  ajoutés automatiquement.
+
+**Choix techniques :**
+- Lecteur glTF minimal maison, sans plugin tiers, pour rester compatible avec le Web.
+- Altitude et visée de la souris calculées sur la grille du terrain, sans collision
+  physique : c'est plus léger pour le navigateur.
+- Repère X = Est, Y = Sud, Z = Haut en cm, comme Cesium for Unreal.
+- Conversion GPS ↔ UTM vérifiée identique au moteur `Core` (écart de 0 m).
+- **Non compilé côté Claude** (pas d'Unreal dans la session cloud) : à compiler et
+  tester sur le PC.
