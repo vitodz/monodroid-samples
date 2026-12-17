@@ -19,3 +19,8 @@ Unreal/**/.vs/
 test_antenna.msi
 test_raster.*
 test_rsrp.png
+
+# Local copies of tile packs used by the web viewer
+viewer/pack/
+viewer/sites.csv
+viewer/assets.json

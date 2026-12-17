@@ -197,3 +197,14 @@ d'étages × 3 m + 1, sinon 9 m par défaut. Environ 5 % seulement des bâtiment
 ont une hauteur ou un nombre d'étages connu.
 
 Aperçus : `docs/images/alger_tilepack_*.jpg`.
+
+### Visionneuse web de contrôle (17/12/2026)
+- `viewer/index.html` est une page three.js qui lit un tile pack :
+  - relief, fond de carte et bâtiments ;
+  - sous la souris : latitude, longitude, altitude, clutter et coordonnées UTM ;
+  - sites lus depuis un CSV, avec pylône et antennes orientées (azimut et tilt),
+    cliquables pour voir leurs secteurs.
+- Elle sert à **vérifier les données sans Unreal**. Unreal reste la cible.
+- Utilisation en local : copier le tile pack dans `viewer/pack/` et `sites.csv`
+  dans `viewer/`, puis lancer `python -m http.server` dans `viewer/`.
+- Une version en ligne privée a été créée sur claude.ai (« AtlasScape — Alger 3D »).

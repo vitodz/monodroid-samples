@@ -280,6 +280,8 @@ def main():
     ap.add_argument("--clutter-table")
     ap.add_argument("--buildings", help="GeoJSON from extract_osm_buildings.py")
     ap.add_argument("--default-building-height", type=float, default=9.0)
+    ap.add_argument("--buildings-source", default="OpenStreetMap contributors, Overture Maps Foundation (ODbL 1.0)")
+    ap.add_argument("--clutter-res", type=float, default=10.0, help="resolution of clutter.png (m)")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
@@ -364,6 +366,26 @@ def main():
             t["building_count"] = len(meshes)
         print(f"  buildings: {nb}")
 
+    clutter_info = None
+    if clutter is not None:
+        # North-up grid of class codes over the whole pack, for lookups in viewers.
+        span = ntiles * tile_m
+        npx = int(round(span / args.clutter_res))
+        c = (np.arange(npx) + 0.5) * args.clutter_res
+        CX, CY = np.meshgrid(start + c, start + span - c)
+        clon, clat = to_ll(CX, CY)
+        codes = sample_nearest(clutter, clon, clat).astype(np.uint8)
+        Image.fromarray(codes, "L").save(os.path.join(args.out, "clutter.png"), optimize=True)
+        classes = {}
+        if args.clutter_table:
+            with open(args.clutter_table) as f:
+                for line in f:
+                    parts = line.strip().split(",")
+                    if len(parts) >= 2 and parts[0].isdigit():
+                        classes[parts[0]] = parts[1]
+        clutter_info = {"file": "clutter.png", "min_e": start, "min_n": start, "res_m": args.clutter_res,
+                        "cols": npx, "rows": npx, "row0": "north", "classes": classes}
+
     georef = {
         "format": "AtlasScape tile pack 1",
         "origin_wgs84": {"lat": lat0, "lon": lon0, "alt_m": origin_alt},
@@ -373,9 +395,10 @@ def main():
         "tile_size_m": tile_m,
         "terrain_step_m": args.step,
         "texture_px": args.tex_px,
+        "clutter": clutter_info,
         "tiles": tiles,
         "sources": ["Copernicus DEM GLO-30 (ESA/Airbus)", "ESA WorldCover 2021 v200 (CC-BY 4.0)"] +
-                   (["OpenStreetMap contributors (ODbL)"] if args.buildings else []),
+                   ([args.buildings_source] if args.buildings else []),
     }
     with open(os.path.join(args.out, "georef.json"), "w") as f:
         json.dump(georef, f, indent=2)
